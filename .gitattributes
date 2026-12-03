@@ -1,0 +1,2 @@
+# Keep the add-on files byte-exact (layout.json lists their sizes)
+kobiwaldi-tod/** -text
