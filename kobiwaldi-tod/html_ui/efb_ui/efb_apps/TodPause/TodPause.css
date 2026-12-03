@@ -1,0 +1,628 @@
+/* TOD Pause window (EFB app).
+   Look: the dark EFB style of TechLog (colors measured from it).
+   Written for the sim's HTML engine (Coherent GT): no flex "gap", no grid,
+   no :empty - spacing comes from margins, empty parts are hidden by script.
+   Content keeps its natural height and the window scrolls when it is too
+   small, nothing gets squeezed. Sizes are em relative to .tp-main. */
+
+.tp-main {
+	--bg: #14181c;             /* page */
+	--card: #202329;           /* cards */
+	--card-line: #34383c;      /* card border */
+	--note: #1c2024;           /* quiet boxes */
+	--info: #1a2630;           /* info box */
+	--info-bar: #3c6ca0;       /* its left bar */
+	--text-hi: #d8d8e0;        /* values, headings */
+	--text: #c0c8d0;           /* normal text */
+	--muted: #808890;          /* descriptions, section heads */
+	--accent: #5b9bd8;         /* blue titles */
+	--link: #5a80b0;           /* links */
+	--btn: #343840;            /* buttons */
+	--btn-text: #c4ccd4;
+	--sel: #285c90;            /* selected / blue action */
+	--sel-line: #3a78b5;
+	--sel-text: #b0d4f4;
+	--on: #1c6844;             /* ON / green action */
+	--on-text: #b0e0c8;
+	--off-dis: #282c30;        /* disabled */
+	--off-dis-text: #5c6068;
+	--red: #8c3030;            /* red action */
+	--red-text: #f2c8c8;
+	--warn: #d8a050;           /* warnings, reasons */
+	display: block;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 0.9em 1.1em 1em;
+	overflow-x: hidden;
+	overflow-y: auto;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Roboto Mono", "DejaVu Sans Mono", Consolas, monospace;
+	font-size: 14px;
+	line-height: 1.3;
+}
+
+.tp-main * {
+	box-sizing: border-box;
+}
+
+/* vertical rhythm between the blocks */
+.tp-main > div,
+.tp-main > header {
+	margin-bottom: 0.7em;
+}
+
+.tp-main svg {
+	width: 1.05em;
+	height: 1.05em;
+	fill: currentColor;
+	flex: 0 0 auto;
+}
+
+.tp-hidden {
+	display: none !important;
+}
+
+/* ---- Header ---- */
+
+.tp-head {
+	padding: 0.1em 0 0.2em;
+}
+
+.tp-title {
+	font-size: 1.25em;
+	font-weight: bold;
+	color: var(--accent);
+	letter-spacing: 0.02em;
+}
+
+.tp-subtitle {
+	font-size: 0.85em;
+	color: var(--muted);
+	margin-top: 0.15em;
+}
+
+/* ---- Status: info box with a colored bar on the left ---- */
+
+.tp-status {
+	display: flex;
+	align-items: center;
+	padding: 0.65em 0.9em;
+	border: 1px solid var(--card-line);
+	border-left: 4px solid var(--off-dis-text);
+	border-radius: 3px;
+	background: var(--info);
+	color: var(--text-hi);
+	font-weight: bold;
+}
+
+.tp-dot {
+	width: 0.7em;
+	height: 0.7em;
+	border-radius: 50%;
+	background: var(--off-dis-text);
+	margin-right: 0.6em;
+	flex: 0 0 auto;
+}
+
+.tp-status.armed { border-left-color: #2e9a64; }
+.tp-status.armed .tp-dot { background: #3cb878; }
+.tp-status.off { border-left-color: #b04848; }
+.tp-status.off .tp-dot { background: #d05a5a; }
+.tp-status.idle { border-left-color: var(--warn); }
+.tp-status.idle .tp-dot { background: var(--warn); }
+.tp-status.paused { border-left-color: var(--info-bar); }
+.tp-status.paused .tp-dot { background: var(--accent); }
+
+/* ---- Cards ---- */
+
+.tp-card,
+.tp-group,
+.tp-panel {
+	background: var(--card);
+	border: 1px solid var(--card-line);
+	border-radius: 4px;
+	padding: 0.7em 0.9em;
+}
+
+/* section head, like "ACCESSIBILITY" */
+.tp-label {
+	font-size: 0.85em;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-bottom: 0.55em;
+}
+
+/* ---- SimBrief ---- */
+
+.tp-sbrow {
+	display: flex;
+	align-items: center;
+}
+
+.tp-sblabel {
+	font-weight: bold;
+	color: var(--text-hi);
+	white-space: nowrap;
+	margin-right: 0.6em;
+	flex: 0 0 auto;
+}
+
+.tp-field {
+	position: relative;
+	flex: 1 1 auto;
+	min-width: 0;
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	background: var(--bg);
+	padding: 0.4em 0.6em;
+}
+
+.tp-fieldlabel {
+	position: absolute;
+	top: -0.75em;
+	left: 0.5em;
+	padding: 0 0.3em;
+	font-size: 0.72em;
+	color: var(--muted);
+	background: var(--card);
+}
+
+.tp-field input,
+.tp-input input {
+	display: block;
+	width: 100%;
+	border: none;
+	outline: none;
+	background: transparent;
+	font-family: inherit;
+	font-size: 1em;
+	color: var(--text-hi);
+	padding: 0.1em 0;
+	margin: 0;
+}
+
+.tp-link {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+	background: transparent;
+	border: none;
+	color: var(--accent);
+	font-family: inherit;
+	font-size: 0.95em;
+	font-weight: bold;
+	cursor: pointer;
+	padding: 0.3em;
+	margin-left: 0.5em;
+}
+
+.tp-link svg {
+	margin-right: 0.3em;
+}
+
+.tp-link.busy {
+	opacity: 0.5;
+}
+
+.tp-hint {
+	font-size: 0.85em;
+	color: var(--muted);
+	margin-top: 0.6em;
+}
+
+.tp-hint.error {
+	color: #e07070;
+}
+
+.tp-sbinfo {
+	display: flex;
+	align-items: center;
+	margin-top: 0.6em;
+}
+
+.tp-sbinfo .tp-hint {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-top: 0;
+}
+
+.tp-link.tp-small {
+	font-size: 0.85em;
+	font-weight: normal;
+	color: var(--link);
+	padding: 0.1em 0.3em;
+	margin-left: 0.6em;
+}
+
+/* ---- Segmented choices, like "AS DESIGNED | PLAIN, CLEAR" ---- */
+
+.tp-seg {
+	display: flex;
+}
+
+.tp-seg button {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 2.15em;
+	line-height: 2.05em;
+	text-align: center;
+	margin: 0;
+	padding: 0 0.3em;
+	font-family: inherit;
+	font-size: 0.85em;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-left: 1px solid var(--bg);
+	border-radius: 0;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.tp-seg button:first-child {
+	border-left: none;
+	border-radius: 3px 0 0 3px;
+}
+
+.tp-seg button:last-child {
+	border-radius: 0 3px 3px 0;
+}
+
+.tp-seg button:hover {
+	background: #3c414a;
+}
+
+.tp-seg button.on {
+	color: var(--sel-text);
+	background: var(--sel);
+}
+
+.tp-input {
+	position: relative;
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	background: var(--bg);
+	padding: 0.4em 0.6em;
+	margin-top: 0.55em;
+}
+
+.tp-input input {
+	font-size: 1.05em;
+	padding-right: 3em;
+}
+
+.tp-count {
+	position: absolute;
+	right: 0.6em;
+	top: 0.75em;
+	font-size: 0.75em;
+	color: var(--muted);
+}
+
+.tp-cands {
+	margin-top: 0.6em;
+}
+
+.tp-candhint {
+	font-size: 0.82em;
+	color: var(--muted);
+	margin-bottom: 0.35em;
+}
+
+.tp-cand {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	margin: 0 0 0.25em;
+	font-family: inherit;
+	font-size: 0.85em;
+	text-align: left;
+	color: var(--text);
+	background: var(--note);
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	padding: 0.45em 0.6em;
+	cursor: pointer;
+}
+
+.tp-cand:hover {
+	border-color: #48545c;
+}
+
+.tp-cand.on {
+	color: var(--sel-text);
+	background: var(--sel);
+	border-color: var(--sel-line);
+	font-weight: bold;
+}
+
+.tp-candmain {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tp-canddist {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	margin-left: 0.6em;
+}
+
+/* value with - / + buttons, like "A- 100% A+" */
+.tp-stepper {
+	display: flex;
+	align-items: center;
+	margin-top: 0.1em;
+}
+
+.tp-num {
+	flex: 1 1 auto;
+	font-size: 1.1em;
+	font-weight: bold;
+	color: var(--text-hi);
+}
+
+.tp-step {
+	flex: 0 0 auto;
+	width: 2.4em;
+	height: 1.9em;
+	line-height: 1.9em;
+	text-align: center;
+	margin-left: 0.35em;
+	padding: 0;
+	font-family: inherit;
+	font-size: 0.95em;
+	font-weight: bold;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.tp-step:hover {
+	background: #3c414a;
+}
+
+/* ---- Lists with ON / OFF (safety pauses, options) ---- */
+
+.tp-opts {
+	margin-top: -0.2em;
+}
+
+.tp-opt {
+	display: flex;
+	align-items: center;
+	min-height: 2.5em;
+	border-bottom: 1px solid var(--card-line);
+}
+
+.tp-opt:last-child {
+	border-bottom: none;
+}
+
+.tp-optname {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: bold;
+	color: var(--text-hi);
+	margin-right: 0.6em;
+}
+
+.tp-ministeps {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+	margin-right: 0.8em;
+}
+
+.tp-ministeps .tp-step {
+	width: 2em;
+	height: 1.7em;
+	line-height: 1.7em;
+	margin-left: 0;
+}
+
+.tp-mininum {
+	width: 3.6em;
+	text-align: center;
+	font-weight: bold;
+	color: var(--text-hi);
+}
+
+.tp-timestep {
+	margin-top: 0.55em;
+}
+
+.tp-step.tp-wide {
+	width: 3em;
+	font-size: 0.85em;
+}
+
+/* ON / OFF button */
+.tp-toggle {
+	flex: 0 0 auto;
+	min-width: 3.4em;
+	height: 1.85em;
+	line-height: 1.85em;
+	padding: 0 0.7em;
+	margin: 0;
+	text-align: center;
+	font-family: inherit;
+	font-size: 0.85em;
+	font-weight: bold;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.tp-toggle.on {
+	color: var(--on-text);
+	background: var(--on);
+}
+
+/* ---- Action buttons ---- */
+
+.tp-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 1 1 0;
+	min-width: 0;
+	height: 2.8em;
+	margin: 0;
+	padding: 0 0.6em;
+	font-family: inherit;
+	font-size: 1em;
+	font-weight: bold;
+	letter-spacing: 0.04em;
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.tp-btn svg {
+	margin-right: 0.45em;
+}
+
+.tp-armrow,
+.tp-bottom {
+	display: flex;
+}
+
+.tp-armrow .tp-btn + .tp-btn,
+.tp-bottom .tp-btn + .tp-btn {
+	margin-left: 0.7em;
+}
+
+.tp-arm { color: var(--on-text); background: var(--on); }
+.tp-arm:hover { background: #227a50; }
+.tp-disarm,
+.tp-blue { color: var(--sel-text); background: var(--sel); }
+.tp-disarm:hover,
+.tp-blue:hover { background: #2e6aa4; }
+.tp-red { color: var(--red-text); background: var(--red); }
+.tp-red:hover { background: #a03838; }
+
+.tp-btn.inactive,
+.tp-btn.inactive:hover {
+	color: var(--off-dis-text);
+	background: var(--off-dis);
+	cursor: default;
+}
+
+/* ---- Status panel ---- */
+
+.tp-panel {
+	text-align: left;
+	padding: 0.8em 0.9em;
+}
+
+.tp-big {
+	font-size: 1.55em;
+	font-weight: bold;
+	color: var(--text-hi);
+}
+
+.tp-big.dim {
+	color: var(--muted);
+}
+
+.tp-big.done {
+	color: var(--accent);
+}
+
+.tp-bigsub {
+	color: var(--muted);
+	margin-top: 0.2em;
+}
+
+.tp-reason {
+	font-size: 0.9em;
+	color: var(--warn);
+	margin-top: 0.35em;
+}
+
+.tp-rows {
+	font-size: 0.88em;
+	margin-top: 0.6em;
+	padding-top: 0.5em;
+	border-top: 1px solid var(--card-line);
+}
+
+.tp-row {
+	display: flex;
+	margin-bottom: 0.2em;
+}
+
+.tp-k {
+	flex: 0 0 9.5em;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.tp-v {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: bold;
+	color: var(--text-hi);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tp-diag {
+	font-size: 0.8em;
+	color: var(--muted);
+	margin-top: 0.5em;
+	padding: 0.4em 0.6em;
+	background: var(--note);
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+}
+
+.tp-bottom {
+	margin-bottom: 0 !important;
+}
+
+/* ---- Phone notification (ntfy) ---- */
+
+.tp-ntfy {
+	margin-top: 0.9em;
+}
+
+.tp-ntfy .tp-field input {
+	font-family: inherit;
+}
+
+/* ---- EFB tablet: centre the window, same look as the toolbar panel ---- */
+
+/* The tablet's top bar (notifications, date) lies over the app area, so the
+   window starts below it and scrolls when it is taller than the screen. */
+.tp-efb {
+	width: 100%;
+	height: 100%;
+	background: #14181c;
+	overflow: hidden;
+}
+
+.tp-efb .tp-main {
+	width: 100%;
+	max-width: 680px;
+	height: 100%;
+	margin: 0 auto;
+	padding: 64px 24px 24px;
+	font-size: 16px;
+}
