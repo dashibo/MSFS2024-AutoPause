@@ -1,5 +1,8 @@
 TOD Pause changelog  
 
+0.9.2 (2026-12-07)  
+Comes with BusTie-Link 1.1.4: closing BusTie-Link while one of its windows is open no longer shows an error.
+
 0.9.1 (2026-12-07)  
 Own icon in Windows Installed apps and on the setup file.  
 Comes with BusTie-Link 1.1.3, which looks for updates when it starts and every 30 minutes.
