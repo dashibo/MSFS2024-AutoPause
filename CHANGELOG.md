@@ -1,5 +1,9 @@
 TOD Pause changelog  
 
+0.9.1 (2026-12-07)  
+Own icon in Windows Installed apps and on the setup file.  
+Comes with BusTie-Link 1.1.3, which looks for updates when it starts and every 30 minutes.
+
 0.9.0 (2026-12-07)  
 Use TOD Pause on your phone, tablet or in a browser: arm it, watch it, change the settings.  
 The setup now also installs BusTie-Link, a small helper that brings phone, tablet and browser and tells you about updates.  
