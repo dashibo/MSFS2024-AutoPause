@@ -1,5 +1,8 @@
 TOD Pause changelog  
 
+0.9.3 (2026-12-08)  
+Comes with BusTie-Link 1.2.2: it looks for updates once an hour, the Updates window is easier to read, and downloaded update files are removed after installing.
+
 0.9.2 (2026-12-07)  
 Comes with BusTie-Link 1.1.4: closing BusTie-Link while one of its windows is open no longer shows an error.
 
