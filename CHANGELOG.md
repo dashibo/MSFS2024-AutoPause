@@ -1,5 +1,8 @@
 TOD Pause changelog  
 
+0.9.4 (2026-12-10)  
+SETTINGS has a new switch "Write a full log file": errors are always written, everything else only while it is on, into kobiwaldi-tod\logs in your Community folder (needs BusTie-Link 1.2.8). On phones, tablets and in the browser, TOD Pause opens the page you had open when you come back through the app bar. Comes with BusTie-Link 1.2.8.
+
 0.9.3 (2026-12-08)  
 Comes with BusTie-Link 1.2.2: it looks for updates once an hour, the Updates window is easier to read, and downloaded update files are removed after installing.
 
