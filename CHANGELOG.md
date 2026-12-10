@@ -1,5 +1,8 @@
 TOD Pause changelog  
 
+0.9.5 (2026-12-10)  
+The header shows the connections Sim and BusTie-Link as dots (green when connected, red when not), and a box on top of the page says what to start when BusTie-Link, the sim or TOD Pause in the sim is missing - in the EFB and on phones, tablets and in the browser. Comes with BusTie-Link 1.2.10.
+
 0.9.4 (2026-12-10)  
 SETTINGS has a new switch "Write a full log file": errors are always written, everything else only while it is on, into kobiwaldi-tod\logs in your Community folder (needs BusTie-Link 1.2.8). On phones, tablets and in the browser, TOD Pause opens the page you had open when you come back through the app bar. Comes with BusTie-Link 1.2.8.
 
