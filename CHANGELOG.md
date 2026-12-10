@@ -1,5 +1,8 @@
 TOD Pause changelog  
 
+0.9.6 (2026-12-11)  
+A new version now shows as a banner on top (close it with X, it comes back for the next version), as a small bell on the SETTINGS tab and as the last panel of SETTINGS, with a link to what is new. Comes with BusTie-Link 1.2.12.
+
 0.9.5 (2026-12-10)  
 The header shows the connections Sim and BusTie-Link as dots (green when connected, red when not), and a box on top of the page says what to start when BusTie-Link, the sim or TOD Pause in the sim is missing - in the EFB and on phones, tablets and in the browser. Comes with BusTie-Link 1.2.10.
 
